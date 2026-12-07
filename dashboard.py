@@ -1,32 +1,16 @@
 import streamlit as st
 import pandas as pd
-import psycopg2
 import matplotlib.pyplot as plt
 
-# Dashboard title
 st.title("Taj Mumbai Review Analytics Dashboard")
 
-# Connect to PostgreSQL
-conn = psycopg2.connect(
-    host="localhost",
-    database="hotel_food",
-    user="hotel",
-    password="hotel123"
-)
+# Read CSV file
+df = pd.read_csv("taj_review_analysis.csv")
 
-# Read data from table
-query = """
-SELECT *
-FROM taj_review_analysis
-"""
-
-df = pd.read_sql(query, conn)
-
-# Show data
 st.subheader("Review Analysis Data")
 st.write(df)
 
-# Sentiment Distribution Chart
+# Sentiment Chart
 st.subheader("Sentiment Distribution")
 
 sentiment_counts = df["sentiment"].value_counts()
@@ -40,7 +24,7 @@ ax.set_ylabel("Count")
 
 st.pyplot(fig)
 
-# Topic Distribution Chart
+# Topic Chart
 st.subheader("Topic Distribution")
 
 topic_counts = df["topic"].value_counts()
@@ -53,6 +37,3 @@ ax2.set_xlabel("Topic")
 ax2.set_ylabel("Count")
 
 st.pyplot(fig2)
-
-# Close connection
-conn.close()
